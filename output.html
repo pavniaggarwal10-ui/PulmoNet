@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - PulmoNet</title>
+    <link rel="stylesheet" href="results-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    <span>PulmoNet</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="upload.html">Diagnostic Tool</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="results-container">
+        <div class="container">
+            <!-- Header -->
+            <div class="results-header">
+                <a href="upload.html" class="back-button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Back
+                </a>
+                <h1>Analysis Results</h1>
+                <p class="timestamp" id="timestamp"></p>
+            </div>
+
+            <!-- Three Outputs Section -->
+            <div class="outputs-grid">
+                
+                <!-- Output 1: Image -->
+                <div class="output-box">
+                    <div class="output-header">
+                        <div class="output-number">1</div>
+                        <h2>Uploaded X-ray Image</h2>
+                    </div>
+                    <div class="output-content">
+                        <div class="image-container">
+                            <img id="resultImage" src="" alt="Chest X-ray">
+                        </div>
+                        <div class="image-meta" id="imageMeta"></div>
+                    </div>
+                </div>
+
+                <!-- Output 2: Prediction -->
+                <div class="output-box prediction-box">
+                    <div class="output-header">
+                        <div class="output-number">2</div>
+                        <h2>AI Prediction</h2>
+                    </div>
+                    <div class="output-content">
+                        <div class="prediction-result">
+                            <div class="prediction-label">Detected Condition</div>
+                            <div class="prediction-value" id="predictedDisease">Pneumonia</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output 3: Confidence Scores -->
+                <div class="output-box">
+                    <div class="output-header">
+                        <div class="output-number">3</div>
+                        <h2>Confidence Scores</h2>
+                    </div>
+                    <div class="output-content">
+                        <div class="scores-list" id="scoresList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="window.print()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 6 2 18 2 18 9"/>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                        <rect x="6" y="14" width="12" height="8"/>
+                    </svg>
+                    Download Report
+                </button>
+                <a href="upload.html" class="btn btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    New Analysis
+                </a>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="disclaimer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <p><strong>Medical Disclaimer:</strong> This AI system is designed as a decision support tool. All results should be verified by qualified medical professionals. Do not use this as a sole basis for medical decisions.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                        <span>PulmoNet</span>
+                    </div>
+                    <p class="footer-tagline">Transparent AI for Rural Healthcare</p>
+                </div>
+                <div class="footer-principles">
+                    <span>Accuracy</span>
+                    <span>•</span>
+                    <span>Transparency</span>
+                    <span>•</span>
+                    <span>Trust</span>
+                    <span>•</span>
+                    <span>Social Impact</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PulmoNet. Explainable AI for Healthcare.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="results-script.js"></script>
+</body>
+</html>

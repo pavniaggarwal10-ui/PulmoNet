@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic Tool - PulmoNet</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    <span>PulmoNet</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="upload.html" class="active">Diagnostic Tool</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="diagnostic-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>AI Diagnostic Analysis</h1>
+                <p>Upload a chest X-ray for explainable AI-powered diagnosis</p>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-card" id="dropZone">
+                    <input type="file" id="fileInput" accept="image/png,image/jpeg,image/jpg" style="display: none;">
+                    
+                    <div id="uploadPrompt" class="upload-prompt">
+                        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="upload-icon">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <h3>Upload Chest X-ray</h3>
+                        <p>Drag and drop your image here, or click to browse</p>
+                        <div class="file-types">
+                            <span class="file-type">.PNG</span>
+                            <span class="file-type">.JPG</span>
+                            <span class="file-type">.JPEG</span>
+                        </div>
+                    </div>
+
+                    <div id="imagePreview" class="image-preview" style="display: none;">
+                        <div class="preview-image-container">
+                            <img id="previewImage" src="" alt="Preview">
+                        </div>
+                        <div class="preview-details">
+                            <h3>Image Ready for Analysis</h3>
+                            <div class="metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Filename:</span>
+                                    <span class="metadata-value" id="fileName"></span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Resolution:</span>
+                                    <span class="metadata-value" id="fileResolution"></span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Size:</span>
+                                    <span class="metadata-value" id="fileSize"></span>
+                                </div>
+                            </div>
+                            <button id="analyzeBtn" class="btn btn-primary">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                                </svg>
+                                Analyze Chest X-ray
+                            </button>
+                            <button id="resetBtn" class="btn btn-secondary" style="margin-top: 12px;">
+                                Upload Different Image
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="analyzingState" class="analyzing-state" style="display: none;">
+                        <div class="spinner"></div>
+                        <h3>Analyzing Pulmonary Features...</h3>
+                        <p>PulmoNet Diagnostic Engine is processing the X-ray</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <div class="results-grid">
+                    <!-- Left Column - Diagnosis -->
+                    <div class="result-card diagnosis-card">
+                        <div class="card-header">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            <h3>AI Diagnosis Summary</h3>
+                        </div>
+
+                        <div class="primary-diagnosis">
+                            <h2 id="primaryDisease">Pneumonia Detected</h2>
+                            <div class="confidence-badge" id="confidenceBadge">
+                                <span id="confidenceText">High Confidence: 90.0%</span>
+                            </div>
+                        </div>
+
+                        <div class="probabilities">
+                            <h4>Class Probabilities</h4>
+                            <div class="probability-list" id="probabilityList">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <div class="info-box warning">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            <p>Probabilities reflect model confidence. This system supports, not replaces, clinical judgment.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column - Grad-CAM -->
+                    <div class="result-card gradcam-card">
+                        <div class="card-header">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            <h3>Explainable AI – Grad-CAM</h3>
+                        </div>
+
+                        <div class="gradcam-viewer">
+                            <div class="gradcam-image-container">
+                                <img id="gradcamImage" src="" alt="Grad-CAM visualization">
+                                <div id="heatmapOverlay" class="heatmap-overlay"></div>
+                            </div>
+                        </div>
+
+                        <div class="gradcam-controls">
+                            <button class="mode-btn active" data-mode="original">Original</button>
+                            <button class="mode-btn" data-mode="heatmap">Heatmap</button>
+                            <button class="mode-btn" data-mode="overlay">Overlay</button>
+                        </div>
+
+                        <div class="info-box info">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            <p>Highlighted regions indicate lung areas influencing the AI's decision.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clinical Insights -->
+                <div class="clinical-insights">
+                    <button class="insights-toggle" id="insightsToggle">
+                        <div class="insights-header">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                            <h3>Clinical Interpretation Notes</h3>
+                        </div>
+                        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+
+                    <div class="insights-content" id="insightsContent">
+                        <div class="insight-item">
+                            <h4>COVID-19 and Lung Opacity Overlap</h4>
+                            <p>COVID-19 pneumonia often presents with ground-glass opacities on chest X-rays, which can overlap with other forms of pneumonia. The model considers multiple patterns when distinguishing between viral and bacterial pneumonia.</p>
+                        </div>
+
+                        <div class="insight-item">
+                            <h4>X-ray Limitations</h4>
+                            <p>Chest X-rays provide valuable screening but have inherent limitations compared to CT scans. Early-stage infections, subtle infiltrates, and posterior lesions may not be fully visible on standard radiographs.</p>
+                        </div>
+
+                        <div class="insight-item">
+                            <h4>Diagnostic Variability</h4>
+                            <p>Opacity-based diagnoses can vary based on imaging quality, patient positioning, and disease progression. Clinical correlation with symptoms, laboratory findings, and patient history is essential for accurate diagnosis.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trust & Validation -->
+                <div class="trust-section">
+                    <div class="card-header">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <h3>Trust & Validation</h3>
+                    </div>
+
+                    <div class="trust-grid">
+                        <div class="trust-badge">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                <line x1="12" y1="22.08" x2="12" y2="12"/>
+                            </svg>
+                            <div>
+                                <div class="trust-label">Model Architecture</div>
+                                <div class="trust-value">ResNet-50 with LoRA Fine-Tuning</div>
+                            </div>
+                        </div>
+
+                        <div class="trust-badge">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            <div>
+                                <div class="trust-label">Explainability</div>
+                                <div class="trust-value">Grad-CAM Verified</div>
+                            </div>
+                        </div>
+
+                        <div class="trust-badge">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            <div>
+                                <div class="trust-label">Bias Control</div>
+                                <div class="trust-value">ROI Cropping (Shortcut Mitigation)</div>
+                            </div>
+                        </div>
+
+                        <div class="trust-badge">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            <div>
+                                <div class="trust-label">COVID-19 Sensitivity</div>
+                                <div class="trust-value">99.8%</div>
+                            </div>
+                        </div>
+
+                        <div class="trust-badge">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <div>
+                                <div class="trust-label">Resolution Support</div>
+                                <div class="trust-value">Low and High-Resolution X-rays</div>
+                            </div>
+                        </div>
+
+                        <div class="trust-badge">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                            <div>
+                                <div class="trust-label">Clinical Grade</div>
+                                <div class="trust-value">Decision Support Tool</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                        <span>PulmoNet</span>
+                    </div>
+                    <p class="footer-tagline">Transparent AI for Rural Healthcare</p>
+                </div>
+                <div class="footer-principles">
+                    <span>Accuracy</span>
+                    <span>•</span>
+                    <span>Transparency</span>
+                    <span>•</span>
+                    <span>Trust</span>
+                    <span>•</span>
+                    <span>Social Impact</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PulmoNet. Explainable AI for Healthcare.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

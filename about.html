@@ -1,0 +1,346 @@
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - PulmoNet</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    <span>PulmoNet</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="upload.html">Diagnostic Tool</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="about-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>About PulmoNet</h1>
+                <p>Transparent, Explainable AI for Rural Healthcare</p>
+            </div>
+
+            <!-- Mission Section -->
+            <section class="mission-section">
+                <div class="mission-content">
+                    <div class="mission-text">
+                        <h2>Our Mission</h2>
+                        <p>PulmoNet is designed to bridge the healthcare gap in rural and resource-limited settings across India. We believe that advanced AI diagnostics should be accessible, transparent, and trustworthy.</p>
+                        <p>Unlike black-box AI systems, PulmoNet provides clear explanations for every diagnosis through Grad-CAM visualizations, allowing healthcare professionals to understand and verify AI decisions.</p>
+                        <div class="mission-stats">
+                            <div class="mission-stat">
+                                <div class="stat-number">99.8%</div>
+                                <div class="stat-text">COVID-19 Sensitivity</div>
+                            </div>
+                            <div class="mission-stat">
+                                <div class="stat-number">100%</div>
+                                <div class="stat-text">Transparent & Explainable</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mission-visual">
+                        <div class="visual-card">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                            <h3>Serving Rural Communities</h3>
+                            <p>Bringing advanced diagnostic AI to underserved regions</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technology Stack -->
+            <section class="tech-section">
+                <h2 class="section-title">Technology Stack</h2>
+                <p class="section-subtitle">Built on state-of-the-art computer vision and explainable AI</p>
+
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                <line x1="12" y1="22.08" x2="12" y2="12"/>
+                            </svg>
+                        </div>
+                        <h3>ResNet-50 Architecture</h3>
+                        <p>Deep residual network with 50 layers, proven for medical image classification. Enhanced with LoRA (Low-Rank Adaptation) for parameter-efficient fine-tuning on chest X-ray datasets.</p>
+                        <div class="tech-tags">
+                            <span class="tag">Deep Learning</span>
+                            <span class="tag">Transfer Learning</span>
+                            <span class="tag">LoRA</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </div>
+                        <h3>Grad-CAM Explainability</h3>
+                        <p>Gradient-weighted Class Activation Mapping generates visual explanations by highlighting regions of the X-ray that most influenced the AI's diagnostic decision.</p>
+                        <div class="tech-tags">
+                            <span class="tag">XAI</span>
+                            <span class="tag">Interpretability</span>
+                            <span class="tag">Visualization</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                            </svg>
+                        </div>
+                        <h3>Vision Transformers</h3>
+                        <p>Transformer-based architecture that captures global context and long-range dependencies in medical images, complementing the CNN-based approach.</p>
+                        <div class="tech-tags">
+                            <span class="tag">Attention Mechanism</span>
+                            <span class="tag">ViT</span>
+                            <span class="tag">Global Context</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="how-it-works">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">From X-ray upload to explainable diagnosis in four steps</p>
+
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Image Upload & Preprocessing</h3>
+                            <p>Healthcare professionals upload a chest X-ray (PNG, JPG, JPEG). The image undergoes ROI cropping to focus on pulmonary regions and prevent shortcut learning from irrelevant features.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Neural Network Analysis</h3>
+                            <p>The X-ray passes through ResNet-50 layers, extracting hierarchical features. Vision Transformers capture global patterns while the CNN backbone identifies local pathological features.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Multi-Class Prediction</h3>
+                            <p>The model outputs probability scores for four classes: COVID-19, Pneumonia, Lung Opacity, and Normal. Each prediction includes a confidence level to guide clinical decision-making.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Grad-CAM Visualization</h3>
+                            <p>Grad-CAM generates a heatmap overlay showing which lung regions most influenced the diagnosis. This transparency allows doctors to verify the AI's reasoning and identify potential false positives.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Model Performance -->
+            <section class="performance-section">
+                <h2 class="section-title">Model Performance</h2>
+                <p class="section-subtitle">Validated metrics for clinical reliability</p>
+
+                <div class="performance-grid">
+                    <div class="performance-card">
+                        <div class="perf-metric">99.8%</div>
+                        <div class="perf-label">COVID-19 Sensitivity</div>
+                        <p>High detection rate for COVID-19 cases, minimizing false negatives in critical diagnoses</p>
+                    </div>
+
+                    <div class="performance-card">
+                        <div class="perf-metric">~3s</div>
+                        <div class="perf-label">Analysis Time</div>
+                        <p>Near real-time diagnosis enabling rapid clinical workflows even in high-volume settings</p>
+                    </div>
+
+                    <div class="performance-card">
+                        <div class="perf-metric">4</div>
+                        <div class="perf-label">Disease Classes</div>
+                        <p>Multi-class detection covering COVID-19, Pneumonia, Lung Opacity, and Normal conditions</p>
+                    </div>
+
+                    <div class="performance-card">
+                        <div class="perf-metric">100%</div>
+                        <div class="perf-label">Explainable</div>
+                        <p>Every prediction includes Grad-CAM visualization for complete transparency and clinical verification</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bias Mitigation -->
+            <section class="bias-section">
+                <h2 class="section-title">Bias Mitigation & Clinical Safety</h2>
+                
+                <div class="bias-content">
+                    <div class="bias-item">
+                        <div class="bias-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="9" y1="9" x2="15" y2="15"/>
+                                <line x1="15" y1="9" x2="9" y2="15"/>
+                            </svg>
+                        </div>
+                        <h3>ROI Cropping (Shortcut Learning Prevention)</h3>
+                        <p>Automatically crops to the region of interest containing lung tissue, preventing the model from learning spurious correlations with background elements, patient markers, or imaging artifacts.</p>
+                    </div>
+
+                    <div class="bias-item">
+                        <div class="bias-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                        </div>
+                        <h3>Resolution Flexibility</h3>
+                        <p>Designed to work with both low and high-resolution X-rays, ensuring accessibility in resource-limited settings where imaging equipment may vary in quality.</p>
+                    </div>
+
+                    <div class="bias-item">
+                        <div class="bias-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <h3>Clinical Context Integration</h3>
+                        <p>Built-in clinical notes explain diagnostic nuances like COVID-19/opacity overlap, X-ray limitations, and the importance of correlating AI findings with patient symptoms and lab results.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Use Cases -->
+            <section class="use-cases">
+                <h2 class="section-title">Use Cases</h2>
+                <p class="section-subtitle">Real-world applications in healthcare settings</p>
+
+                <div class="use-cases-grid">
+                    <div class="use-case-card">
+                        <div class="use-case-number">01</div>
+                        <h3>Rural Primary Health Centers</h3>
+                        <p>Assists healthcare workers in rural clinics with limited access to radiologists, providing immediate diagnostic support for chest X-rays.</p>
+                    </div>
+
+                    <div class="use-case-card">
+                        <div class="use-case-number">02</div>
+                        <h3>Emergency Triage</h3>
+                        <p>Rapid screening in emergency departments to prioritize critical cases and expedite treatment for pneumonia and COVID-19 patients.</p>
+                    </div>
+
+                    <div class="use-case-card">
+                        <div class="use-case-number">03</div>
+                        <div class="use-case-card">
+                        <div class="use-case-number">03</div>
+                        <h3>Second Opinion Tool</h3>
+                        <p>Provides radiologists with AI-generated second opinions, complete with visual explanations to support or challenge initial diagnoses.</p>
+                    </div>
+
+                    <div class="use-case-card">
+                        <div class="use-case-number">04</div>
+                        <h3>Medical Education</h3>
+                        <p>Training tool for medical students and residents, demonstrating how AI identifies pathological features through Grad-CAM visualizations.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Limitations -->
+            <section class="limitations-section">
+                <div class="limitations-card">
+                    <div class="limitations-header">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        <h2>Important Limitations</h2>
+                    </div>
+                    <div class="limitations-content">
+                        <ul>
+                            <li><strong>Decision Support, Not Replacement:</strong> PulmoNet is designed to assist, not replace, clinical judgment. Final diagnostic decisions must be made by qualified healthcare professionals.</li>
+                            <li><strong>X-ray Limitations:</strong> Standard chest X-rays cannot detect all pathologies visible on CT scans. Early-stage infections and subtle lesions may be missed.</li>
+                            <li><strong>Context Required:</strong> AI predictions should always be interpreted in context with patient symptoms, medical history, and laboratory findings.</li>
+                            <li><strong>Continuous Validation:</strong> Model performance should be continuously monitored in real-world deployment to detect and address potential biases or degradation.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="about-cta">
+                <h2>Experience Transparent AI Diagnosis</h2>
+                <p>Upload a chest X-ray and see explainable AI in action</p>
+                <a href="upload.html" class="btn btn-primary btn-large">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    Try Diagnostic Tool
+                </a>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                        <span>PulmoNet</span>
+                    </div>
+                    <p class="footer-tagline">Transparent AI for Rural Healthcare</p>
+                </div>
+                <div class="footer-principles">
+                    <span>Accuracy</span>
+                    <span>•</span>
+                    <span>Transparency</span>
+                    <span>•</span>
+                    <span>Trust</span>
+                    <span>•</span>
+                    <span>Social Impact</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PulmoNet. Explainable AI for Healthcare.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>                 
